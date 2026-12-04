@@ -52,22 +52,23 @@ window.MENU = {
 
 /* Gli stili del catalogo, nell'ordine in cui compaiono. prezzo: costo dello stile in euro. */
 window.STILI = [
-  { id: 'lista', prezzo: 313, nome: 'Lista viva', tecnica: 'Foto fissa ed elenco attivo', adatto: 'Trattorie, osterie, cucina di casa', desc: 'La foto a sinistra resta ferma e cambia con il piatto che stai leggendo. Il più chiaro da usare: si legge come un menù di carta.' },
-  { id: 'poster', prezzo: 338, nome: 'Poster fisso', tecnica: 'Titolo fisso con position: sticky', adatto: 'Bistrot, cucina contemporanea', desc: 'Il nome della portata resta fermo su un campo di colore mentre i piatti scorrono accanto, con le loro foto.' },
-  { id: 'nastro', prezzo: 413, nome: 'Nastro', tecnica: 'Scroll orizzontale legato allo scroll', adatto: 'Pizzerie, street food, locali giovani', desc: 'Scendendo, i piatti passano di lato come su un nastro. Sul telefono si sfogliano col dito, una fila per portata.' },
-  { id: 'degustazione', prezzo: 450, nome: 'Una portata alla volta', tecnica: 'Una cornice, il contenuto cambia', adatto: 'Alta cucina, menù degustazione', desc: 'Una sola cornice al centro: ogni passo dello scroll serve la portata successiva, come al tavolo.' },
-  { id: 'tipo', prezzo: 363, nome: 'Solo tipografia', tecnica: 'Font variabile e foto al passaggio', adatto: 'Cocktail bar, enoteche, locali di design', desc: 'Solo lettere: la riga sotto il puntatore si gonfia di peso e larghezza e la foto del piatto la segue. Sul telefono la foto si accende dietro le lettere.' },
+  { id: 'lista', prezzo: 320, nome: 'Lista viva', tecnica: 'Foto fissa ed elenco attivo', adatto: 'Trattorie, osterie, cucina di casa', desc: 'La foto a sinistra resta ferma e cambia con il piatto che stai leggendo. Il più chiaro da usare: si legge come un menù di carta.' },
+  { id: 'poster', prezzo: 320, nome: 'Poster fisso', tecnica: 'Titolo fisso con position: sticky', adatto: 'Bistrot, cucina contemporanea', desc: 'Il nome della portata resta fermo su un campo di colore mentre i piatti scorrono accanto, con le loro foto.' },
+  { id: 'nastro', prezzo: 400, nome: 'Nastro', tecnica: 'Scroll orizzontale legato allo scroll', adatto: 'Pizzerie, street food, locali giovani', desc: 'Scendendo, i piatti passano di lato come su un nastro. Sul telefono si sfogliano col dito, una fila per portata.' },
+  { id: 'degustazione', prezzo: 320, nome: 'Una portata alla volta', tecnica: 'Una cornice, il contenuto cambia', adatto: 'Alta cucina, menù degustazione', desc: 'Una sola cornice al centro: ogni passo dello scroll serve la portata successiva, come al tavolo.' },
+  { id: 'tipo', prezzo: 400, nome: 'Solo tipografia', tecnica: 'Font variabile e foto al passaggio', adatto: 'Cocktail bar, enoteche, locali di design', desc: 'Solo lettere: la riga sotto il puntatore si gonfia di peso e larghezza e la foto del piatto la segue. Sul telefono la foto si accende dietro le lettere.' },
   { id: 'brace', prezzo: 500, nome: 'Fuoco vivo', tecnica: 'Shader WebGL e scintille sulla GPU', adatto: 'Bracerie, steakhouse, pizzerie a legna', desc: 'Dietro il menù arde una brace disegnata in tempo reale. Il puntatore, o il dito, soffia sul fuoco.' },
-  { id: 'filtri', prezzo: 425, nome: 'Filtri animati', tecnica: 'View Transitions e ricerca dal vivo', adatto: 'Menù lunghi, asporto e consegna', desc: 'Portate, vegetariano, senza glutine, prezzo e ricerca: i piatti si spostano al loro posto con un’animazione del browser.' },
-  { id: 'scontrino', prezzo: 388, nome: 'Lo scontrino', tecnica: 'Stampa riga per riga e conto dal vivo', adatto: 'Friggitorie, paninerie, bar, tavole calde', desc: 'Il menù esce come uno scontrino mentre scorri. Aggiungi i piatti e il totale si aggiorna.' },
+  { id: 'filtri', prezzo: 400, nome: 'Filtri animati', tecnica: 'View Transitions e ricerca dal vivo', adatto: 'Menù lunghi, asporto e consegna', desc: 'Portate, vegetariano, senza glutine, prezzo e ricerca: i piatti si spostano al loro posto con un’animazione del browser.' },
+  { id: 'scontrino', prezzo: 450, nome: 'Lo scontrino', tecnica: 'Stampa riga per riga e conto dal vivo', adatto: 'Friggitorie, paninerie, bar, tavole calde', desc: 'Il menù esce come uno scontrino mentre scorri. Aggiungi i piatti e il totale si aggiorna.' },
   { id: 'giostra', prezzo: 475, nome: 'Giostra 3D', tecnica: 'Anello 3D in CSS, scroll e trascinamento', adatto: 'Gelaterie, pasticcerie, colazioni', desc: 'Le foto dei piatti girano su un anello tridimensionale: si muove scorrendo o trascinando.' },
-  { id: 'qr', prezzo: 400, nome: 'Menù da tavolo', tecnica: 'Pensato per il telefono: schede, fogli dal basso, lista', adatto: 'Ristoranti con il codice QR sul tavolo, pub, lidi', desc: 'Si apre dal codice QR sul tavolo e si usa come un’app: le portate in alto, il piatto in un foglio che sale dal basso, la lista da mostrare al cameriere.' },
-  { id: 'candela', prezzo: 375, nome: 'A lume di candela', tecnica: 'Una luce che segue il puntatore o il dito', adatto: 'Enoteche, wine bar, cene a lume di candela', desc: 'La pagina è in penombra: una fiamma calda segue il puntatore, o il dito, e illumina quello che leggi. Un tasto accende tutte le luci.' },
-  { id: 'tovaglia', prezzo: 450, nome: 'Sulla tovaglia', tecnica: 'Trascinamento con inerzia e molle', adatto: 'Bistrot, brunch, locali informali', desc: 'Le foto dei piatti sono sparse su una tovaglia vista dall’alto: si spostano col dito, con l’inerzia, e si aprono al tocco.' },
+  { id: 'qr', prezzo: 450, nome: 'Menù da tavolo', tecnica: 'Pensato per il telefono: schede, fogli dal basso, lista', adatto: 'Ristoranti con il codice QR sul tavolo, pub, lidi', desc: 'Si apre dal codice QR sul tavolo e si usa come un’app: le portate in alto, il piatto in un foglio che sale dal basso, la lista da mostrare al cameriere.' },
+  { id: 'candela', prezzo: 350, nome: 'A lume di candela', tecnica: 'Una luce che segue il puntatore o il dito', adatto: 'Enoteche, wine bar, cene a lume di candela', desc: 'La pagina è in penombra: una fiamma calda segue il puntatore, o il dito, e illumina quello che leggi. Un tasto accende tutte le luci.' },
+  { id: 'tovaglia', prezzo: 370, nome: 'Sulla tovaglia', tecnica: 'Trascinamento con inerzia e molle', adatto: 'Bistrot, brunch, locali informali', desc: 'Le foto dei piatti sono sparse su una tovaglia vista dall’alto: si spostano col dito, con l’inerzia, e si aprono al tocco.' },
 ];
+window.STILI.sort((a, b) => a.prezzo - b.prezzo);
 
 /* Configurazione del catalogo. Metti qui la tua email: il pulsante "Invia la scelta" la usa come destinatario. */
 window.CONFIG = {
-  emailSviluppatore: '',
+  emailSviluppatore: 'lucafuardo@gmail.com',
 };
 
