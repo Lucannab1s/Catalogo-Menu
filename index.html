@@ -60,7 +60,7 @@
   @keyframes open { from { opacity: 0; transform: translateY(-8px); } }
   .row__fit { font-size: var(--body); }
   .row__fit b { font-weight: 600; }
-  .row__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .row__acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
   .row__acts .btn { min-height: 44px; padding: 0 18px; font-size: var(--small); }
   .fav[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
@@ -121,6 +121,7 @@
     <p class="picks" data-picks>Preferiti: <b>nessuno, per ora</b></p>
     <a class="btn" href="#" data-send>Invia la scelta</a>
   </div>
+  <p class="foot__credits" data-credits>Piatti, prezzi e nome del locale sono di esempio. Foto da Wikimedia Commons e Openverse con licenze Creative Commons: l'elenco completo, con autori e link, è in <code>assets/credits.json</code>.</p>
 </footer>
 
 <script src="js/menu.js?v=ce9f8cf0"></script>
@@ -143,8 +144,8 @@
         K.h('h3', { class: 'row__h' }, head),
         K.h('div', { class: 'row__more', id: 'more-' + s.id },
           K.h('p', { text: s.desc }),
-          K.h('p', { class: 'row__fit' }, K.h('b', { text: 'Adatto a: ' }), s.adatto),
-          K.h('p', { class: 'row__acts' }, K.h('a', { class: 'btn', href: 'stili/' + s.id + '.html' }, 'Apri lo stile →'), fav))));
+          K.h('p', { class: 'row__fit' }, K.h('b', { text: 'Adatto a: ' }), s.adatto)),
+        K.h('p', { class: 'row__acts' }, K.h('a', { class: 'btn', href: 'stili/' + s.id + '.html' }, 'Apri lo stile →'), fav)));
     fav.addEventListener('click', () => { const on = K.fav.toggle(s.id); fav.setAttribute('aria-pressed', String(on)); li.classList.toggle('fav', on); updatePicks(); });
     head.addEventListener('click', () => { const open = li.classList.toggle('on'); head.setAttribute('aria-expanded', String(open)); });
     rowsEl.append(li);
