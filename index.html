@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#a8a8aa">
 <title>Menù in dodici stili: catalogo</title>
-<meta name="description" content="Catalogo di stili per il menù di un ristorante: lo stesso menù mostrato in dodici modi, dal vivo, per scegliere quello giusto.">
+<meta name="description" content="Catalogo di dodici stili per il menù di un ristorante: scegli quello giusto e apri ogni esempio completo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,16 +41,9 @@
   @media (hover: hover) and (pointer: fine) { .btn--ghost:hover { background: #000; } }
 
   .cat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; padding-bottom: clamp(120px, 16svh, 200px); }
-  .stage { grid-column: 1 / span 7; position: sticky; top: var(--m); }
-  .frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--field); cursor: pointer; view-transition-name: anteprima; }
-  .frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; background: var(--field); }
-  .frame iframe.on { opacity: 1; }
-  .stage__cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: var(--small); color: var(--muted); }
-  .stage__cap b { color: var(--ink); font-weight: 600; }
-
-  .list { grid-column: 8 / span 5; padding-left: var(--gap); }
+  .list { grid-column: 1 / -1; }
   .list h2 { font-size: var(--lead); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 20px; }
-  .row { display: grid; grid-template-columns: clamp(120px, 12.5vw, 184px) 1fr; column-gap: 18px; align-items: start; padding: 16px 0; }
+  .row { display: grid; grid-template-columns: clamp(150px, 22vw, 280px) 1fr; column-gap: 24px; align-items: start; padding: 20px 0; }
   .row + .row { margin-top: 6px; }
   .row__thumb { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--field); cursor: pointer; transition: transform 0.3s var(--ease); }
   .row.on .row__thumb { transform: scale(1.04); }
@@ -84,22 +77,15 @@
   @media (max-width: 1100px) {
     .top h1 { grid-column: 1 / -1; }
     .top__side { grid-column: 1 / -1; margin-top: 24px; }
-    .stage { grid-column: 1 / span 6; }
-    .list { grid-column: 7 / span 6; }
+    .list { grid-column: 1 / -1; }
   }
   @media (max-width: 760px) {
     .top { padding-top: 32px; }
     .cat { grid-template-columns: 1fr; }
-    /* sul telefono l'anteprima è un piccolo telefono: mostra dal vivo la versione mobile dello stile */
-    .stage { grid-column: 1; top: 0; z-index: 3; display: grid; grid-template-columns: 44% 1fr; column-gap: 16px; align-items: end; margin-inline: calc(-1 * var(--m)); padding: 10px var(--m) 14px; background: var(--bg); }
-    .frame { aspect-ratio: auto; height: min(36svh, 300px); }
-    .stage__cap { flex-direction: column; justify-content: end; gap: 8px; margin-top: 0; }
-    .stage__cap b { font-size: var(--lead); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
-    .list { grid-column: 1; margin-top: 20px; padding-left: 0; }
-    /* righe senza miniatura e sempre aperte: scorrendo non si apre e chiude nulla sotto il dito */
-    .row { grid-template-columns: 1fr; padding: 22px 0; }
+    .list { grid-column: 1; }
+    .row { grid-template-columns: minmax(100px, 30vw) 1fr; column-gap: 14px; padding: 22px 0; }
     .row + .row { margin-top: 8px; }
-    .row__thumb { display: none; }
+    .row__thumb { display: block; }
     .row__more { display: grid; margin: 12px 0 6px; }
     .row.on .row__more { margin-bottom: 6px; animation: none; }
     .row__acts .btn { min-height: 48px; }
@@ -115,20 +101,13 @@
   <header class="top wrap">
     <h1 data-rise>Dodici modi di servire un menù</h1>
     <div class="top__side">
-      <p data-rise>Lo stesso menù di esempio, presentato in dodici stili, tutti pronti anche per il telefono. L'anteprima mostra dal vivo lo stile che stai leggendo: aprilo, provalo, segna quelli che ti piacciono.</p>
+      <p data-rise>Dodici stili per il tuo menù, pronti anche per il telefono. Apri ogni esempio completo e segna quelli che ti piacciono.</p>
       <p class="picks" data-picks data-rise>Preferiti: <b>nessuno, per ora</b></p>
       <a class="btn" href="#" data-send data-rise>Invia la scelta</a>
     </div>
   </header>
 
   <section class="cat wrap" aria-labelledby="elenco">
-    <div class="stage">
-      <a class="frame" href="stili/lista.html" data-frame aria-label="Apri lo stile in anteprima">
-        <iframe title="Anteprima dello stile" tabindex="-1" loading="eager"></iframe>
-        <iframe title="Anteprima dello stile" tabindex="-1" loading="eager"></iframe>
-      </a>
-      <p class="stage__cap"><b data-cap-name>Lista viva</b><span data-cap-fit>Trattorie, osterie, cucina di casa · 250 €</span></p>
-    </div>
     <div class="list">
       <h2 id="elenco">Gli stili</h2>
       <ul data-rows></ul>
@@ -152,8 +131,6 @@
 (function () {
   'use strict';
   const S = window.STILI, rowsEl = document.querySelector('[data-rows]');
-  const frame = document.querySelector('[data-frame]'), frames = Array.from(frame.querySelectorAll('iframe'));
-  const capName = document.querySelector('[data-cap-name]'), capFit = document.querySelector('[data-cap-fit]');
 
   /* righe dell'elenco */
   const rows = S.map((s) => {
@@ -170,47 +147,11 @@
           K.h('p', { text: s.desc }),
           K.h('p', { class: 'row__fit' }, K.h('b', { text: 'Adatto a: ' }), s.adatto),
           K.h('p', { class: 'row__acts' }, K.h('a', { class: 'btn', href: 'stili/' + s.id + '.html' }, 'Apri lo stile →'), fav))));
-    li.querySelector('.row__thumb').addEventListener('click', () => { hoverAt = performance.now(); activate(i(s.id)); });
     fav.addEventListener('click', () => { const on = K.fav.toggle(s.id); fav.setAttribute('aria-pressed', String(on)); li.classList.toggle('fav', on); updatePicks(); });
-    head.addEventListener('click', () => { hoverAt = performance.now(); activate(i(s.id)); });
-    head.addEventListener('focus', () => { hoverAt = performance.now(); activate(i(s.id)); });
-    head.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hoverAt = performance.now(); activate(i(s.id)); } });
+    head.addEventListener('click', () => { const open = li.classList.toggle('on'); head.setAttribute('aria-expanded', String(open)); });
     rowsEl.append(li);
     return { s, li, head };
   });
-  const i = (id) => S.findIndex((s) => s.id === id);
-
-  /* anteprima viva: due iframe che si danno il cambio con una dissolvenza */
-  let cur = -1, front = 0, hoverAt = 0, loadTimer = 0;
-  function fit() {
-    const w = frame.clientWidth, h = frame.clientHeight;
-    const vw = K.isPhone() ? 390 : 1440, scale = w / vw, vh = h / scale;
-    frames.forEach((f) => { f.style.width = vw + 'px'; f.style.height = vh + 'px'; f.style.transform = 'scale(' + scale + ')'; });
-  }
-  function activate(n) {
-    if (n === cur || n < 0) return;
-    cur = n;
-    rows.forEach((r, k) => { r.li.classList.toggle('on', k === n); r.head.setAttribute('aria-expanded', String(k === n)); });
-    const s = S[n];
-    frame.href = 'stili/' + s.id + '.html';
-    frame.setAttribute('aria-label', 'Apri lo stile ' + s.nome);
-    clearTimeout(loadTimer);
-    loadTimer = setTimeout(() => {
-      const back = frames[1 - front];
-      back.onload = () => { capName.textContent = s.nome; capFit.textContent = s.adatto + ' · ' + K.euro(s.prezzo); back.classList.add('on'); frames[front].classList.remove('on'); front = 1 - front; setTimeout(() => { if (frames[1 - front].classList.contains('on') === false) frames[1 - front].src = 'about:blank'; }, 600); };
-      back.src = 'stili/' + s.id + '.html?anteprima';
-    }, 220);
-  }
-
-  /* scorrendo, diventa attiva la riga al centro dello schermo */
-  addEventListener('scroll', () => {
-    if (performance.now() - hoverAt < 1500) return;
-    const mid = innerHeight * (K.isPhone() ? 0.68 : 0.5);
-    let best = 0, bd = 1e9;
-    rows.forEach((r, k) => { const rr = r.head.getBoundingClientRect(); const d = Math.abs(rr.top + rr.height / 2 - mid); if (d < bd) { bd = d; best = k; } });
-    activate(best);
-  }, { passive: true });
-
   /* preferiti e invio */
   function updatePicks() {
     const ids = K.fav.get(), names = S.filter((s) => ids.includes(s.id)).map((s) => s.nome);
@@ -227,14 +168,10 @@
   addEventListener('storage', () => { rows.forEach((r) => { const on = K.fav.has(r.s.id); r.li.classList.toggle('fav', on); r.li.querySelector('.fav').setAttribute('aria-pressed', String(on)); }); updatePicks(); });
   addEventListener('pageshow', () => { rows.forEach((r) => { const on = K.fav.has(r.s.id); r.li.classList.toggle('fav', on); r.li.querySelector('.fav').setAttribute('aria-pressed', String(on)); }); updatePicks(); });
 
-  fit();
-  addEventListener('resize', fit);
-  const fromHash = location.hash.startsWith('#stile-') ? i(location.hash.slice(7)) : -1;
-  activate(fromHash >= 0 ? fromHash : 0);
-  if (fromHash >= 0) hoverAt = performance.now();
   updatePicks();
   K.reveal();
 })();
 </script>
 </body>
 </html>
+
